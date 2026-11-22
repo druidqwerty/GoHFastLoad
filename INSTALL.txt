@@ -11,7 +11,7 @@ What this mod does:
 - Eliminates the 30-90 second freeze when loading back to menu or starting
   subsequent Skirmish / Conquest battles with heavy mods (e.g., Horten's
   Frontline, GS2 Gore, Valour, MACE).
-- 100% cheat-free, no overlay, no network calls, open source (MIT).
+- Lightweight, minimal, no overlay, no network calls, open source (MIT).
 - Automatically invalidates the cache whenever you enable/disable/reload mods.
 - Automatically disables itself safely if a future game update changes the
   target executable (call_to_arms.exe v1.0.6.9-fd5c5ce0f).
@@ -69,7 +69,7 @@ GitHub:
   в оперативной памяти между переходами бой <-> меню.
 - Убирает 30-90-секундные зависания на загрузках с тяжёлыми модами (Horten's
   Frontline, GS2 Gore, Valour, MACE и др.).
-- 100% без читов, без оверлеев, без сетевых обращений, открытый исходный код (MIT).
+- Минималистичный и лёгкий: без оверлеев, без сетевых обращений, открытый исходный код (MIT).
 - При смене/включении/выключении модов кэш автоматически сбрасывается и
   пересобирается заново.
 - При обновлении игры (если байты call_to_arms.exe изменятся) мод безопасно

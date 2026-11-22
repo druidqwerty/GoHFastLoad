@@ -16,7 +16,7 @@ if(TARGET minhook AND MSVC)
     target_compile_options(minhook PRIVATE /W0)
 endif()
 
-# Standalone cheat-free Fast-Load Cache proxy: VERSION.dll
+# Standalone Fast-Load Cache proxy: VERSION.dll
 add_library(VERSION SHARED
     src/version_proxy.cpp
     src/logger.cpp
