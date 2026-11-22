@@ -16,9 +16,9 @@
 ## English
 
 ### Why does this mod exist?
-Every time you switch between the main menu and a Skirmish or Dynamic Campaign (Conquest) battle, the GEM2 engine destroys and re-parses `/set/interaction_entity/entity.set` and all of its `.inc` files from scratch. With heavy overhaul/gore mods (such as *Horten's Frontline*, *GS2 Gore*, *Valour*, *MACE*, etc.), that single step can freeze the loading screen for **30–90+ seconds on every transition**.
+Every time you switch between the main menu and a Skirmish or Dynamic Campaign (Conquest) battle, the GEM2 engine destroys and re-parses `/set/interaction_entity/entity.set` and all of its `.inc` files from scratch. With heavy mods — especially **[Code-X](https://steamcommunity.com/sharedfiles/filedetails/?id=3261086933)** (as well as *Horten's Frontline*, *GS2 Gore*, *Valour*, *MACE*, etc.) — that single step can freeze the loading screen for **30–90+ seconds on every transition**.
 
-**GoH Fast-Load Cache** keeps the already-parsed `InteractionEntity` script list in RAM across battle/menu transitions and automatically invalidates it whenever you change or reload mods (`Core::DoneForMod`).
+**GoH Fast-Load Cache** keeps the parsed scripts in RAM across battle/menu transitions — dramatically eliminating loading stalls between menus and matches and making **[Code-X](https://steamcommunity.com/sharedfiles/filedetails/?id=3261086933)** fully playable! The cache automatically resets whenever you change or reload mods (`Core::DoneForMod`).
 
 ### Key Features
 - **Drastically faster loading after the first load:** First load parses scripts normally once; every subsequent transition skips re-parsing and saves 30–90+ seconds per load.
@@ -86,9 +86,9 @@ Copyright (c) 2026 druidqwerty. Released under the [MIT License](LICENSE).
 ## Русский
 
 ### Зачем нужен этот мод?
-При каждом переходе между главным меню и боем в Skirmish или динамической кампании (Conquest) движок GEM2 удаляет и заново парсит `/set/interaction_entity/entity.set` со всеми подключёнными `.inc`-файлами. С крупными модами (например, *Horten's Frontline*, *GS2 Gore*, *Valour*, *MACE* и др.) один только этот этап может подвешивать загрузку на **30–90+ секунд на каждом переходе**.
+При каждом переходе между главным меню и боем в Skirmish или динамической кампании (Conquest) движок GEM2 удаляет и заново парсит `/set/interaction_entity/entity.set` со всеми `.inc`-файлами. С крупными модами — особенно с **[Code-X](https://steamcommunity.com/sharedfiles/filedetails/?id=3261086933)** (а также *Horten's Frontline*, *GS2 Gore*, *Valour*, *MACE* и др.) — это подвешивает загрузку на **30–90+ секунд на каждом переходе**.
 
-**GoH Fast-Load Cache** сохраняет уже разобранный список скриптов `InteractionEntity` в оперативной памяти между боями и меню, и автоматически сбрасывает кэш при смене или перезагрузке модов (`Core::DoneForMod`).
+**GoH Fast-Load Cache** сохраняет разобранные скрипты в оперативной памяти между боями и меню — очень сильно устраняет прогрузки между меню и матчами и делает **[Code-X](https://steamcommunity.com/sharedfiles/filedetails/?id=3261086933)** полностью играбельным! При смене модов кэш автоматически сбрасывается (`Core::DoneForMod`).
 
 ### Основные особенности
 - **Мгновенные повторные загрузки:** первая загрузка после старта игры проходит как обычно (один раз), а все последующие переходы пропускают повторный парсинг и экономят 30–90+ секунд каждый раз.
