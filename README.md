@@ -62,7 +62,8 @@ Open `%LOCALAPPDATA%\digitalmindsoft\gates of hell\log\goh_fast_load.log` after 
 ### Security & Verification (`v1.0.0`)
 - **File:** `VERSION.dll` (`181,248` bytes)
 - **SHA-256:** `5CF13B9DD1DA9188FE547A3C84547317250A2E89F655577928565E15C2A20A29`
-- **VirusTotal:** [VirusTotal Report](https://www.virustotal.com/gui/file/5cf13b9dd1da9188fe547a3c84547317250a2e89f655577928565e15c2a20a29)
+- **VirusTotal:** [VirusTotal Report](https://www.virustotal.com/gui/file/5cf13b9dd1da9188fe547a3c84547317250A2E89F655577928565E15C2A20A29)
+- **Note on VirusTotal (1 false positive):** 1 minor heuristic engine flags unsigned `VERSION.dll` proxies that use `MinHook` (`VirtualProtect` / thread suspension for runtime hooks) — the exact same false positive pattern seen in ReShade, BepInEx, UE4SS, and ASI loaders. All major antivirus engines report it clean, it imports only `KERNEL32.dll` (zero network/overlay code), and the entire source code is open under MIT so you can audit or compile it yourself.
 
 ### Build from Source
 Requires Visual Studio Build Tools (MSVC x64), CMake 3.20+, Ninja:
@@ -132,5 +133,6 @@ Copyright (c) 2026 druidqwerty. Released under the [MIT License](LICENSE).
 - **Файл:** `VERSION.dll` (`181,248` байт)
 - **SHA-256:** `5CF13B9DD1DA9188FE547A3C84547317250A2E89F655577928565E15C2A20A29`
 - **VirusTotal:** [Отчёт VirusTotal](https://www.virustotal.com/gui/file/5cf13b9dd1da9188fe547a3c84547317250a2e89f655577928565e15c2a20a29)
+- **Примечание про VirusTotal (1 ложное срабатывание):** 1 эвристический движок срабатывает на неподписанный `VERSION.dll`-прокси с `MinHook` (типичный false positive для всех нативных модов вроде ReShade, BepInEx, UE4SS и ASI-лоадеров). Все крупные антивирусы показывают чистый результат, DLL импортирует только `KERNEL32.dll` (без сети и оверлеев), а весь код открыт под MIT — можно проверить и собрать самому.
 
 Copyright (c) 2026 druidqwerty. Лицензия [MIT](LICENSE).
