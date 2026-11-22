@@ -1,0 +1,122 @@
+================================================================================
+Call to Arms - Gates of Hell: Ostfront — Fast-Load Cache v1.0.0
+Manual Installation Guide (EN / RU)
+================================================================================
+
+[ENGLISH]
+
+What this mod does:
+- Caches parsed InteractionEntity scripts (/set/interaction_entity/entity.set)
+  in RAM across battle/menu transitions.
+- Eliminates the 30-90 second freeze when loading back to menu or starting
+  subsequent Skirmish / Conquest battles with heavy mods (e.g., Horten's
+  Frontline, GS2 Gore, Valour, MACE).
+- 100% cheat-free, no overlay, no network calls, open source (MIT).
+- Automatically invalidates the cache whenever you enable/disable/reload mods.
+- Automatically disables itself safely if a future game update changes the
+  target executable (call_to_arms.exe v1.0.6.9-fd5c5ce0f).
+
+Step-by-step installation:
+1. Open Steam -> Library -> right-click "Call to Arms - Gates of Hell: Ostfront"
+   -> Manage -> Browse local files.
+2. Open the folder:
+      binaries\x64\
+   (You should see call_to_arms.exe inside this folder.)
+3. Copy VERSION.dll from this archive into:
+      ...\Call to Arms - Gates of Hell\binaries\x64\VERSION.dll
+   IMPORTANT: Do NOT touch or replace winmm.dll or any other existing DLL!
+4. Launch the game normally.
+   - The FIRST load after starting the game parses scripts normally (one-time).
+   - Every subsequent transition (menu <-> Skirmish / Conquest battle) reuses
+     the RAM cache and skips re-parsing!
+
+How to verify it is working:
+- Open the log file after a game session:
+      %LOCALAPPDATA%\digitalmindsoft\gates of hell\log\goh_fast_load.log
+- You should see:
+      [FastLoad] Active: all 3 hooks enabled cleanly
+      [FastLoad] InteractionEntity::Reload executed (#1, wall=... ms, populated=1)
+      [FastLoad] InteractionEntity::Reload skipped (#1, saved ~... ms, ...)
+
+Optional config (toggle without deleting the DLL):
+- Create a text file named goh_fast_load.ini next to VERSION.dll:
+      [FastLoad]
+      enabled=0
+  (Set enabled=1 or delete the file to re-enable.)
+
+How to uninstall:
+- Simply delete binaries\x64\VERSION.dll (and goh_fast_load.ini if created).
+- No game files or saves are ever modified.
+
+Multiplayer / VAC note:
+- This mod hooks call_to_arms.exe in memory at runtime. Use it for Singleplayer,
+  Skirmish, Dynamic Campaign (Conquest), and private co-op. Do NOT use native
+  DLL mods in public VAC-secured multiplayer lobbies.
+
+SHA-256 (VERSION.dll v1.0.0):
+  5CF13B9DD1DA9188FE547A3C84547317250A2E89F655577928565E15C2A20A29
+VirusTotal:
+  https://www.virustotal.com/gui/file/5cf13b9dd1da9188fe547a3c84547317250a2e89f655577928565e15c2a20a29
+GitHub:
+  https://github.com/druidqwerty/GoHFastLoad
+
+--------------------------------------------------------------------------------
+
+[РУССКИЙ]
+
+Что делает этот мод:
+- Кэширует разобранные скрипты InteractionEntity (/set/interaction_entity/entity.set)
+  в оперативной памяти между переходами бой <-> меню.
+- Убирает 30-90-секундные зависания на загрузках с тяжёлыми модами (Horten's
+  Frontline, GS2 Gore, Valour, MACE и др.).
+- 100% без читов, без оверлеев, без сетевых обращений, открытый исходный код (MIT).
+- При смене/включении/выключении модов кэш автоматически сбрасывается и
+  пересобирается заново.
+- При обновлении игры (если байты call_to_arms.exe изменятся) мод безопасно
+  отключается сам и не ломает игру.
+
+Пошаговая установка:
+1. В Steam откройте Библиотеку -> ПКМ по "Call to Arms - Gates of Hell: Ostfront"
+   -> Управление -> Просмотреть локальные файлы.
+2. Перейдите в папку:
+      binaries\x64\
+   (Внутри должен лежать файл call_to_arms.exe.)
+3. Скопируйте VERSION.dll из этого архива в папку:
+      ...\Call to Arms - Gates of Hell\binaries\x64\VERSION.dll
+   ВАЖНО: Не трогайте и не заменяйте winmm.dll или другие существующие DLL!
+4. Запустите игру как обычно.
+   - ПЕРВАЯ загрузка после запуска игры пройдёт в обычном темпе (один раз).
+   - Все последующие переходы (меню <-> Skirmish / Conquest) используют кэш
+     в RAM и пропускают повторный парсинг!
+
+Как проверить, что мод работает:
+- Откройте лог-файл после запуска игры:
+      %LOCALAPPDATA%\digitalmindsoft\gates of hell\log\goh_fast_load.log
+- Внутри будут строки:
+      [FastLoad] Active: all 3 hooks enabled cleanly
+      [FastLoad] InteractionEntity::Reload executed (#1, wall=... ms, populated=1)
+      [FastLoad] InteractionEntity::Reload skipped (#1, saved ~... ms, ...)
+
+Опциональный конфиг (отключение без удаления DLL):
+- Создайте рядом с VERSION.dll файл goh_fast_load.ini с текстом:
+      [FastLoad]
+      enabled=0
+  (Верните enabled=1 или удалите файл, чтобы снова включить.)
+
+Как удалить:
+- Просто удалите файл binaries\x64\VERSION.dll (и goh_fast_load.ini, если создавали).
+- Файлы игры и сохранения не изменяются.
+
+Примечание про мультиплеер / VAC:
+- Мод перехватывает функции call_to_arms.exe в памяти. Предназначен для
+  одиночной игры, Skirmish, динамической кампании (Conquest) и приватного коопа.
+  НЕ используйте нативные DLL-моды на публичных серверах с VAC.
+
+SHA-256 (VERSION.dll v1.0.0):
+  5CF13B9DD1DA9188FE547A3C84547317250A2E89F655577928565E15C2A20A29
+VirusTotal:
+  https://www.virustotal.com/gui/file/5cf13b9dd1da9188fe547a3c84547317250a2e89f655577928565e15c2a20a29
+GitHub:
+  https://github.com/druidqwerty/GoHFastLoad
+
+Copyright (c) 2026 druidqwerty. MIT License.

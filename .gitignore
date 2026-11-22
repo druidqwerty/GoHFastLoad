@@ -1,0 +1,9 @@
+build/
+dist/
+workshop/
+*.zip
+*.log
+*.pdb
+*.ilk
+*.obj
+.vs/
