@@ -2,7 +2,11 @@
 
 # GoH Fast-Load Cache (`VERSION.dll`)
 
-> **Standalone, 100% cheat-free loading accelerator** for *Call to Arms — Gates of Hell: Ostfront* (`v1.0.6.9-fd5c5ce0f`, Steam buildid `26734796`).
+> **Standalone loading accelerator** for *Call to Arms — Gates of Hell: Ostfront* (`v1.0.6.9-fd5c5ce0f`, Steam buildid `26734796`).
+
+![GoH Fast-Load Cache](https://raw.githubusercontent.com/druidqwerty/GoHFastLoad/fa598c5f774cfce6a8aecd7ef45f5f822c33243b/docs/cover.jpg)
+
+![How Fast-Load Cache Speeds Up Loading](https://raw.githubusercontent.com/druidqwerty/GoHFastLoad/fa598c5f774cfce6a8aecd7ef45f5f822c33243b/docs/showcase.jpg)
 
 [English](#english) | [Русский](#русский)
 
@@ -18,7 +22,7 @@ Every time you switch between the main menu and a Skirmish or Dynamic Campaign (
 
 ### Key Features
 - **Drastically faster loading after the first load:** First load parses scripts normally once; every subsequent transition skips re-parsing and saves 30–90+ seconds per load.
-- **100% Cheat-Free & Open Source:** Contains **only** the 3 Fast-Load Cache hooks. No overlay, no ImGui, no DirectX hooks, no network calls, no gameplay modifications. Imports only `KERNEL32.dll`.
+- **Minimal & Open Source:** Contains **only** the 3 Fast-Load Cache hooks. No overlay, no ImGui, no DirectX hooks, no network calls, no gameplay modifications. Imports only `KERNEL32.dll`.
 - **Safe Mod Switching:** Automatically flushes and rebuilds the cache when you enable, disable, or change mods in the Mods menu.
 - **Update-Safe:** Verifies exact 16-byte function prologues before hooking. If a future game patch updates `call_to_arms.exe`, the DLL safely disables itself and acts as a passive `version.dll` proxy without crashing your game.
 - **Zero Save / Game File Changes:** Does not modify game archives or save files. Uninstall by deleting one file.
@@ -88,7 +92,7 @@ Copyright (c) 2026 druidqwerty. Released under the [MIT License](LICENSE).
 
 ### Основные особенности
 - **Мгновенные повторные загрузки:** первая загрузка после старта игры проходит как обычно (один раз), а все последующие переходы пропускают повторный парсинг и экономят 30–90+ секунд каждый раз.
-- **100% без читов и с открытым кодом:** внутри **только** 3 хука кэширования загрузки. Никаких читов, оверлеев, ImGui, перехвата DirectX или сетевых обращений. Единственный импорт DLL — `KERNEL32.dll`.
+- **Минимализм и открытый код:** внутри **только** 3 хука кэширования загрузки. Никаких оверлеев, ImGui, перехвата DirectX, сетевых обращений или изменений геймплея. Единственный импорт DLL — `KERNEL32.dll`.
 - **Корректное переключение модов:** при включении/отключении модов в меню кэш автоматически сбрасывается и пересобирается.
 - **Безопасность при патчах игры:** перед установкой хуков проверяются точные 16-байтные прологи функций. Если выйдет новый патч `call_to_arms.exe`, мод безопасно отключится сам и не сломает игру.
 - **Не трогает файлы игры и сохранения:** для удаления достаточно удалить один файл `VERSION.dll`.
