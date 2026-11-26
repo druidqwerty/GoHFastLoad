@@ -239,7 +239,7 @@ int wmain(int argc, wchar_t** argv) {
     fclose(fCheck);
     logBuf[nRead] = '\0';
 
-    const bool hasInit     = strstr(logBuf, "GoH Fast-Load Cache v1.0.0 initialized") != nullptr;
+    const bool hasInit     = strstr(logBuf, "GoH Fast-Load Cache v2.0.0 initialized") != nullptr;
     const bool hasUtf8Msg  = strstr(logBuf, "Fast-Load Cache") != nullptr;
     const bool hasShutdown = strstr(logBuf, "GoH Fast-Load Cache shutdown") != nullptr;
 

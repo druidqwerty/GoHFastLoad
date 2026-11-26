@@ -1,6 +1,8 @@
 build/
 dist/
 workshop/
+backups/
+docs/BOOSTY_*.md
 *.zip
 *.log
 *.pdb

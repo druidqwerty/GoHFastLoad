@@ -1,20 +1,31 @@
 ================================================================================
-Call to Arms - Gates of Hell: Ostfront — Fast-Load Cache v1.0.0
+Call to Arms - Gates of Hell: Ostfront — Fast-Load Cache v2.0.0
 Manual Installation Guide (EN / RU)
 ================================================================================
 
 [ENGLISH]
 
-What this mod does:
-- Caches parsed InteractionEntity scripts (/set/interaction_entity/entity.set)
-  in RAM across battle/menu transitions.
-- Eliminates the 30-90 second freeze when loading back to menu or starting
-  subsequent Skirmish / Conquest battles with heavy mods (e.g., Horten's
-  Frontline, GS2 Gore, Valour, MACE).
-- Lightweight, minimal, no overlay, no network calls, open source (MIT).
-- Automatically invalidates the cache whenever you enable/disable/reload mods.
-- Automatically disables itself safely if a future game update changes the
-  target executable (call_to_arms.exe v1.0.6.9-fd5c5ce0f).
+What this mod does (v2.0.0 — full-pipeline loading accelerator):
+- Accelerates EVERY loading stage on heavy modpacks (Code-X, West-81, Horten's
+  Frontline, GS2 Gore, Valour, MACE, etc.) while keeping bit-exact resource CRC:
+  * Cold Startup:          90.6s -> 16.0s  (5.7x faster)
+  * Conquest Stratmap:    162.4s ->  7.2s (22.6x faster)
+  * Pre-Battle Autosave:   10.9s ->  1.7s  (6.6x faster)
+  * Battle Loading:       249.2s -> 57.3s  (4.4x faster)
+  * Full Cycle total:     8m 33s -> 1m 23s (6.2x faster)
+- Caches parsed InteractionEntity scripts in RAM across transitions (first load
+  ~6s instead of ~65s; subsequent menu/stratmap/battle switches take 0 ms).
+- Replaces legacy single-threaded zlib 1.2.8 .pak reads with direct OVERLAPPED
+  I/O + SIMD libdeflate v1.23 (BMI2 / AVX-512 VPCLMULQDQ) + automatic bounded
+  Chunked-Ring RAM cache (up to 6 GiB on 48+ GiB systems) eliminating ~19 GiB
+  of duplicate texture reads per battle.
+- Fixes GEM2's O(N^2) CreateCompiledForTags cache-hit bug, optimizes SDL lexing
+  and ASCII Unicode/path paths, speeds up Conquest save compression (standard
+  Z_BEST_SPEED DEFLATE), skips intro videos and the 5-second splash sleep, and
+  fixes the 1.0.6.9 Mod::ParseSpec stack-init bug.
+- Minimal & open source (MIT): imports ONLY KERNEL32.dll (zero overlay, zero
+  DirectX hooks, zero network calls). Auto-flushes cache on mod switch and
+  safely disables itself if a future game update changes call_to_arms.exe.
 
 Step-by-step installation:
 1. Open Steam -> Library -> right-click "Call to Arms - Gates of Hell: Ostfront"
@@ -26,23 +37,24 @@ Step-by-step installation:
       ...\Call to Arms - Gates of Hell\binaries\x64\VERSION.dll
    IMPORTANT: Do NOT touch or replace winmm.dll or any other existing DLL!
 4. Launch the game normally.
-   - The FIRST load after starting the game parses scripts normally (one-time).
-   - Every subsequent transition (menu <-> Skirmish / Conquest battle) reuses
-     the RAM cache and skips re-parsing!
 
 How to verify it is working:
 - Open the log file after a game session:
       %LOCALAPPDATA%\digitalmindsoft\gates of hell\log\goh_fast_load.log
 - You should see:
-      [FastLoad] Active: all 3 hooks enabled cleanly
-      [FastLoad] InteractionEntity::Reload executed (#1, wall=... ms, populated=1)
+      [FastLoad] Chunked-Ring .pak RAM cache configured: ... MiB
+      [FastLoad] Active: 28 hooks ready (splashBypass=1, allocBypass=1, hostMode=0)
+      [FastLoad] InteractionEntity::Reload executed (#1, wall=... ms, populated=1, ...)
       [FastLoad] InteractionEntity::Reload skipped (#1, saved ~... ms, ...)
 
-Optional config (toggle without deleting the DLL):
-- Create a text file named goh_fast_load.ini next to VERSION.dll:
+Optional config (toggle features or set .pak cache limit without deleting DLL):
+- Create goh_fast_load.ini next to VERSION.dll:
       [FastLoad]
-      enabled=0
-  (Set enabled=1 or delete the file to re-enable.)
+      enabled=1
+      pak_cache_mb=-1
+      skip_intro=1
+      fast_save_compress=1
+  (Set enabled=0 to disable, or pak_cache_mb=0..8192; -1 = automatic by RAM.)
 
 How to uninstall:
 - Simply delete binaries\x64\VERSION.dll (and goh_fast_load.ini if created).
@@ -53,27 +65,38 @@ Multiplayer / VAC note:
   Skirmish, Dynamic Campaign (Conquest), and private co-op. Do NOT use native
   DLL mods in public VAC-secured multiplayer lobbies.
 
-SHA-256 (VERSION.dll v1.0.0):
-  5CF13B9DD1DA9188FE547A3C84547317250A2E89F655577928565E15C2A20A29
-VirusTotal:
-  https://www.virustotal.com/gui/file/5cf13b9dd1da9188fe547a3c84547317250a2e89f655577928565e15c2a20a29
+SHA-256 (VERSION.dll v2.0.0, 297,984 bytes):
+  2FFA05E26F02238BECAEE2BE69941DC4073DD0A9F030BA64A6199EBCBBAA9CD7
 GitHub:
   https://github.com/druidqwerty/GoHFastLoad
+
+Copyright (c) 2026 druidqwerty. MIT License.
 
 --------------------------------------------------------------------------------
 
 [РУССКИЙ]
 
-Что делает этот мод:
-- Кэширует разобранные скрипты InteractionEntity (/set/interaction_entity/entity.set)
-  в оперативной памяти между переходами бой <-> меню.
-- Убирает 30-90-секундные зависания на загрузках с тяжёлыми модами (Horten's
-  Frontline, GS2 Gore, Valour, MACE и др.).
-- Минималистичный и лёгкий: без оверлеев, без сетевых обращений, открытый исходный код (MIT).
-- При смене/включении/выключении модов кэш автоматически сбрасывается и
-  пересобирается заново.
-- При обновлении игры (если байты call_to_arms.exe изменятся) мод безопасно
-  отключается сам и не ломает игру.
+Что делает этот мод (v2.0.0 — комплексное ускорение всех этапов загрузки):
+- Ускоряет КАЖДЫЙ этап загрузки на тяжёлых сборках модов (Code-X, West-81,
+  Horten's Frontline, GS2 Gore, Valour, MACE и др.) с сохранением побитово
+  идентичных контрольных сумм:
+  * Холодный старт:         90.6с -> 16.0с  (в 5.7x быстрее)
+  * Страткарта Conquest:   162.4с ->  7.2с (в 22.6x быстрее)
+  * Предбоевой автосейв:    10.9с ->  1.7с  (в 6.6x быстрее)
+  * Загрузка боя:          249.2с -> 57.3с  (в 4.4x быстрее)
+  * Весь цикл до 3D-боя:  8м 33с -> 1м 23с (в 6.2x быстрее)
+- Кэширует скрипты InteractionEntity в ОЗУ (первый парсинг ~6с вместо ~65с,
+  все последующие переходы меню/страткарта/бой — 0 мс).
+- Заменяет устаревшее чтение .pak через zlib 1.2.8 на прямой OVERLAPPED I/O +
+  SIMD libdeflate v1.23 (BMI2 / AVX-512 VPCLMULQDQ) + автоматический кольцевой
+  RAM-кэш (до 6 ГБ на системах с 48+ ГБ ОЗУ), убирая ~19 ГБ повторных чтений
+  общих текстур за каждый бой.
+- Исправляет баг кэша O(N^2) в CreateCompiledForTags, ускоряет SDL-лексер и
+  ASCII-пути, ускоряет сжатие автосейвов (стандартный Z_BEST_SPEED DEFLATE),
+  пропускает заставки/ролики и чинит баг Mod::ParseSpec в 1.0.6.9.
+- Минимализм и открытый код (MIT): импортирует ТОЛЬКО KERNEL32.dll (без
+  оверлеев, DirectX и сети). Сам сбрасывает кэш при смене модов и безопасно
+  отключается при обновлении call_to_arms.exe.
 
 Пошаговая установка:
 1. В Steam откройте Библиотеку -> ПКМ по "Call to Arms - Gates of Hell: Ostfront"
@@ -85,23 +108,24 @@ GitHub:
       ...\Call to Arms - Gates of Hell\binaries\x64\VERSION.dll
    ВАЖНО: Не трогайте и не заменяйте winmm.dll или другие существующие DLL!
 4. Запустите игру как обычно.
-   - ПЕРВАЯ загрузка после запуска игры пройдёт в обычном темпе (один раз).
-   - Все последующие переходы (меню <-> Skirmish / Conquest) используют кэш
-     в RAM и пропускают повторный парсинг!
 
 Как проверить, что мод работает:
 - Откройте лог-файл после запуска игры:
       %LOCALAPPDATA%\digitalmindsoft\gates of hell\log\goh_fast_load.log
 - Внутри будут строки:
-      [FastLoad] Active: all 3 hooks enabled cleanly
-      [FastLoad] InteractionEntity::Reload executed (#1, wall=... ms, populated=1)
+      [FastLoad] Chunked-Ring .pak RAM cache configured: ... MiB
+      [FastLoad] Active: 28 hooks ready (splashBypass=1, allocBypass=1, hostMode=0)
+      [FastLoad] InteractionEntity::Reload executed (#1, wall=... ms, populated=1, ...)
       [FastLoad] InteractionEntity::Reload skipped (#1, saved ~... ms, ...)
 
-Опциональный конфиг (отключение без удаления DLL):
-- Создайте рядом с VERSION.dll файл goh_fast_load.ini с текстом:
+Опциональный конфиг (настройка без удаления DLL):
+- Создайте рядом с VERSION.dll файл goh_fast_load.ini:
       [FastLoad]
-      enabled=0
-  (Верните enabled=1 или удалите файл, чтобы снова включить.)
+      enabled=1
+      pak_cache_mb=-1
+      skip_intro=1
+      fast_save_compress=1
+  (enabled=0 отключает мод; pak_cache_mb=0..8192 задаёт лимит кэша .pak в МБ, -1 = авто.)
 
 Как удалить:
 - Просто удалите файл binaries\x64\VERSION.dll (и goh_fast_load.ini, если создавали).
@@ -112,11 +136,9 @@ GitHub:
   одиночной игры, Skirmish, динамической кампании (Conquest) и приватного коопа.
   НЕ используйте нативные DLL-моды на публичных серверах с VAC.
 
-SHA-256 (VERSION.dll v1.0.0):
-  5CF13B9DD1DA9188FE547A3C84547317250A2E89F655577928565E15C2A20A29
-VirusTotal:
-  https://www.virustotal.com/gui/file/5cf13b9dd1da9188fe547a3c84547317250a2e89f655577928565e15c2a20a29
+SHA-256 (VERSION.dll v2.0.0, 297 984 байт):
+  2FFA05E26F02238BECAEE2BE69941DC4073DD0A9F030BA64A6199EBCBBAA9CD7
 GitHub:
   https://github.com/druidqwerty/GoHFastLoad
 
-Copyright (c) 2026 druidqwerty. MIT License.
+Copyright (c) 2026 druidqwerty. Лицензия MIT.

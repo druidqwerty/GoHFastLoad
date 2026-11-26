@@ -64,7 +64,7 @@ void Init() {
         }
     }
     LeaveCriticalSection(&g_logCs);
-    Write("=== GoH Fast-Load Cache v1.0.0 initialized (pid=%lu) ===", GetCurrentProcessId());
+    Write("=== GoH Fast-Load Cache v2.0.0 initialized (pid=%lu) ===", GetCurrentProcessId());
 }
 
 void Shutdown() {
